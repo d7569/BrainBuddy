@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrainBuddy – Your Happy Learning Pal!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: linear-gradient(135deg, #4facfe 0%, #00f2fe 35%, #a18cd1 70%, #fbc2eb 100%);
+      --card-bg: #ffffff;
+      --ink: #2b2342;
+      --muted: #5e548e;
+      --sun: #ffca28;
+      --sun-dark: #f59e0b;
+      --pink: #ff5ca8;
+      --pink-dark: #db2777;
+      --mint: #10b981;
+      --mint-dark: #047857;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --purple: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --coral: #ff7a59;
+      --coral-dark: #e05330;
+      --shadow: 0 12px 0 rgba(43, 35, 66, 0.14), 0 18px 34px rgba(43, 35, 66, 0.18);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg-sky);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    body.mode-9-12 {
+      background: linear-gradient(135deg, #3b82f6 0%, #6366f1 45%, #8b5cf6 78%, #ec4899 100%);
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      margin: 0;
+    }
+
+    /* Floating colorful background decorations */
+    .bg-deco {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      animation: drift linear infinite;
+    }
+    .cloud.c1 { width: 160px; height: 52px; top: 8%; left: -180px; animation-duration: 34s; }
+    .cloud.c2 { width: 120px; height: 42px; top: 24%; left: -140px; animation-duration: 42s; animation-delay: 10s; }
+    .cloud.c3 { width: 200px; height: 60px; bottom: 14%; left: -220px; animation-duration: 48s; animation-delay: 4s; }
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 300px)); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: 0 8px 20px rgba(43, 35, 66, 0.14);
+      margin-bottom: 18px;
+      border: 3px solid #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+      cursor: pointer;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--sun), var(--coral));
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    }
+
+    .age-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+    }
+    body.mode-9-12 .age-pill {
+      background: #e0e7ff;
+      color: #3730a3;
+      border-color: #6366f1;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      font-family: 'Fredoka', sans-serif;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3f0ff;
+      color: var(--ink);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .pill-btn:hover { transform: translateY(-2px); }
+    .pill-btn:active { transform: translateY(1px); }
+    .pill-btn.active-toggle {
+      background: #dcfce7;
+      color: #065f46;
+      border-color: #10b981;
+    }
+    .pill-btn.off-toggle {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #f87171;
+    }
+    .pill-btn.trophy-btn {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #451a03;
+      border-color: #fff;
+      box-shadow: 0 3px 0 #b45309;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 4px solid #ffffff;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen { display: none; animation: popIn 0.3s ease; }
+    .screen.active { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .btn:active { transform: translateY(3px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--coral));
+      color: #fff;
+      box-shadow: 0 6px 0 var(--pink-dark);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #34d399, var(--mint));
+      color: #fff;
+      box-shadow: 0 6px 0 var(--mint-dark);
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #60a5fa, var(--sky-dark));
+      color: #fff;
+      box-shadow: 0 6px 0 #0369a1;
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #a78bfa, var(--purple));
+      color: #fff;
+      box-shadow: 0 6px 0 var(--purple-dark);
+    }
+    .btn-soft {
+      background: #f3f0ff;
+      color: var(--ink);
+      box-shadow: 0 4px 0 #d8d0ff;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      border-radius: 14px;
+    }
+
+    /* Voice Read Button */
+    .read-btn {
+      font-family: 'Fredoka', sans-serif;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #38bdf8;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .read-btn:hover { background: #bae6fd; transform: scale(1.04); }
+    .read-btn.speaking {
+      background: #fef08a;
+      border-color: #eab308;
+      color: #854d0e;
+      animation: pulseRead 0.8s infinite alternate;
+    }
+    @keyframes pulseRead {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    /* Setup Screen */
+    .hero-title {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      text-align: center;
+      color: var(--purple-dark);
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      text-align: center;
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0 auto 22px;
+      max-width: 600px;
+    }
+
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .animal-choice {
+      background: #fff9db;
+      border: 4px solid #ffe066;
+      border-radius: 24px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .animal-choice:hover { transform: translateY(-5px); }
+    .animal-choice.selected {
+      background: #fff0f6;
+      border-color: var(--pink);
+      box-shadow: 0 8px 0 rgba(219, 39, 119, 0.25);
+      transform: translateY(-4px) scale(1.03);
+    }
+    .animal-choice svg { width: 100px; height: 100px; display: block; margin: 0 auto 6px; }
+    .animal-choice-name { font-family: 'Fredoka', sans-serif; font-size: 1.18rem; font-weight: 700; }
+
+    .setup-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .input-box label {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .text-input {
+      width: 100%;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 3px solid #d8d0ff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .text-input:focus { border-color: var(--purple); }
+
+    .age-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .age-card {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .age-card.selected {
+      background: #fef9c3;
+      border-color: #f59e0b;
+      box-shadow: 0 4px 0 #d97706;
+    }
+    .age-card.selected.older {
+      background: #e0e7ff;
+      border-color: #6366f1;
+      box-shadow: 0 4px 0 #4338ca;
+    }
+    .age-card strong { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.12rem; }
+    .age-card span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Animal Stage */
+    .stage-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef2f2 50%, #eef2ff 100%);
+      border: 4px solid #fde68a;
+      border-radius: 26px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    body.mode-9-12 .stage-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 55%, #ecfeff 100%);
+      border-color: #a5b4fc;
+    }
+
+    .pet-arena {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+    .pet-actor {
+      width: 132px;
+      height: 132px;
+      transform-origin: center center;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+    .pet-actor svg { width: 100%; height: 100%; overflow: visible; }
+
+    /* Sparkle & Note Bursts around Pet */
+    .fx-layer {
+      position: absolute;
+      inset: -12px;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+    .fx-pop {
+      position: absolute;
+      font-size: 1.6rem;
+      animation: fxFloat 1.2s ease-out forwards;
+    }
+    @keyframes fxFloat {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); }
+    }
+
+    /* REAL ANIMAL TRICK ANIMATIONS */
+    .trick-idle {
+      animation: idleBob 2.6s ease-in-out infinite;
+    }
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    .trick-backflip {
+      animation: happyBackflip 1.05s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+    @keyframes happyBackflip {
+      0%   { transform: translateY(0) scale(1, 1) rotate(0deg); }
+      15%  { transform: translateY(8px) scale(1.12, 0.86) rotate(0deg); }
+      45%  { transform: translateY(-62px) scale(0.95, 1.08) rotate(-180deg); }
+      75%  { transform: translateY(-48px) scale(1, 1) rotate(-360deg); }
+      88%  { transform: translateY(8px) scale(1.18, 0.82) rotate(-360deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(-360deg); }
+    }
+
+    .trick-dance {
+      animation: sillyDance 1.2s ease-in-out 2;
+    }
+    @keyframes sillyDance {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      20% { transform: translate(-10px, -12px) rotate(-12deg) scale(1.06); }
+      40% { transform: translate(10px, -4px) rotate(12deg) scale(0.98); }
+      60% { transform: translate(-10px, -14px) rotate(-10deg) scale(1.06); }
+      80% { transform: translate(10px, -6px) rotate(10deg) scale(1.02); }
+    }
+
+    .trick-spin {
+      animation: superSpin 0.85s ease-in-out 2;
+    }
+    @keyframes superSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.16) rotate(360deg); }
+      100% { transform: scale(1) rotate(720deg); }
+    }
+
+    .trick-highfive {
+      animation: megaHighFive 0.9s ease-in-out forwards;
+    }
+    @keyframes megaHighFive {
+      0% { transform: scale(1) translateY(0) rotate(0deg); }
+      35% { transform: scale(1.28) translateY(-14px) rotate(-12deg); }
+      55% { transform: scale(1.36) translateY(-18px) rotate(10deg); }
+      100% { transform: scale(1) translateY(0) rotate(0deg); }
+    }
+
+    .speech-col {
+      flex: 1;
+      min-width: 230px;
+    }
+    .speech-bubble {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 14px 18px;
+      border: 3px solid #e2e8f0;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.06);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .speech-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .trick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .trick-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid #f59e0b;
+      background: #fef9c3;
+      color: #78350f;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .trick-btn:hover { transform: scale(1.06); }
+    .trick-btn.locked {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Mood Grid */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    .mood-btn {
+      background: #f8fafc;
+      border: 3px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .mood-btn .emoji { font-size: 2rem; display: block; margin-bottom: 4px; }
+    .mood-btn:hover { transform: translateY(-3px); border-color: var(--purple); }
+    .mood-btn.selected {
+      background: #dcfce7;
+      border-color: var(--mint);
+      box-shadow: 0 5px 0 rgba(16, 185, 129, 0.25);
+    }
+
+    /* Subject & Lesson Cards */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+    .subject-panel {
+      border-radius: 24px;
+      padding: 18px;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 0 rgba(0,0,0,0.08);
+    }
+    .subject-panel.maths {
+      background: linear-gradient(160deg, #fff7ed 0%, #ffedd5 100%);
+      border-color: #fdba74;
+    }
+    .subject-panel.reading {
+      background: linear-gradient(160deg, #f0f9ff 0%, #e0e7ff 100%);
+      border-color: #93c5fd;
+    }
+    .subject-title {
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .lesson-list {
+      display: grid;
+      gap: 10px;
+    }
+    .lesson-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 3px solid transparent;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .lesson-btn:hover { transform: translateX(4px); border-color: var(--purple); }
+    .lesson-icon {
+      font-size: 1.9rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #fef3c7;
+      flex-shrink: 0;
+    }
+    .lesson-meta strong { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.08rem; color: var(--ink); }
+    .lesson-meta span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Activity Scene Box */
+    .visual-stage {
+      background: linear-gradient(180deg, #fef9c3 0%, #e0f2fe 100%);
+      border: 4px dashed #f59e0b;
+      border-radius: 24px;
+      padding: 16px;
+      margin: 14px 0;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    body.mode-9-12 .visual-stage {
+      background: linear-gradient(180deg, #e0e7ff 0%, #f3e8ff 100%);
+      border-color: #6366f1;
+    }
+
+    /* Dancing mini pizzas */
+    .mini-pizza {
+      position: absolute;
+      font-size: 1.7rem;
+      animation: pizzaDance 0.9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes pizzaDance {
+      from { transform: translateY(0) rotate(-14deg) scale(1); }
+      to { transform: translateY(-16px) rotate(14deg) scale(1.2); }
+    }
+
+    /* Pizza slice hover/active */
+    .pizza-slice {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      transform-origin: 100px 100px;
+    }
+    .pizza-slice:hover { transform: scale(1.04); }
+    .pizza-slice.picked { opacity: 0.42; transform: scale(0.95); }
+
+    /* Number Pattern Train Cars */
+    .train-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .train-car {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 0 #c2410c;
+      animation: carHop 1.8s ease-in-out infinite;
+    }
+    .train-car:nth-child(2) { background: linear-gradient(135deg, #34d399, #059669); box-shadow: 0 6px 0 #047857; animation-delay: 0.2s; }
+    .train-car:nth-child(3) { background: linear-gradient(135deg, #60a5fa, #2563eb); box-shadow: 0 6px 0 #1d4ed8; animation-delay: 0.4s; }
+    .train-car:nth-child(4) { background: linear-gradient(135deg, #a78bfa, #7c3aed); box-shadow: 0 6px 0 #5b21b6; animation-delay: 0.6s; }
+    .train-car.mystery {
+      background: #fff;
+      color: var(--purple-dark);
+      border: 4px dashed var(--purple);
+      box-shadow: 0 6px 0 rgba(124, 58, 237, 0.25);
+    }
+    @keyframes carHop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Mystery Treasure Chest */
+    .chest-wrap {
+      font-size: 4.2rem;
+      animation: chestShake 1.4s ease-in-out infinite;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chest-wrap.opened {
+      animation: chestPop 0.6s ease forwards;
+    }
+    @keyframes chestShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      75% { transform: rotate(6deg); }
+    }
+    @keyframes chestPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35) rotate(8deg); }
+      100% { transform: scale(1.15); }
+    }
+
+    /* Word Detective Magnifying Glass */
+    .detective-stage {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 14px 10px;
+    }
+    .letter-bubble {
+      background: #fff;
+      border: 3px solid #38bdf8;
+      border-radius: 18px;
+      padding: 10px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0369a1;
+      box-shadow: 0 5px 0 rgba(2, 132, 199, 0.2);
+      animation: bubbleTwinkle 2s ease-in-out infinite;
+    }
+    .letter-bubble:nth-child(even) { animation-delay: 0.4s; }
+    @keyframes bubbleTwinkle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .mag-glass {
+      position: absolute;
+      font-size: 2.3rem;
+      top: -6px;
+      left: 10%;
+      animation: sweepGlass 3.2s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes sweepGlass {
+      from { left: 12%; transform: rotate(-12deg); }
+      to { left: 78%; transform: rotate(12deg); }
+    }
+
+    /* Story Builder Pop-up */
+    .story-scene {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 3rem;
+      flex-wrap: wrap;
+    }
+    .story-prop {
+      background: #fff;
+      border-radius: 20px;
+      padding: 10px 16px;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+      animation: propPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes propPop {
+      from { transform: scale(0) rotate(-12deg); opacity: 0; }
+      to { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* Sentence Magic Ribbon */
+    .ribbon-stage {
+      background: #fff;
+      border: 3px solid #a78bfa;
+      border-radius: 20px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      min-height: 62px;
+      width: 100%;
+      max-width: 560px;
+    }
+    .word-magnet {
+      background: linear-gradient(135deg, #c084fc, #8b5cf6);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      padding: 7px 14px;
+      border-radius: 12px;
+      box-shadow: 0 4px 0 #6d28d9;
+    }
+    .word-magnet.blank {
+      background: #f3f0ff;
+      color: #7c3aed;
+      border: 2px dashed #8b5cf6;
+      box-shadow: none;
+    }
+
+    /* Answer Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .choice-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .choice-btn {
+      flex: 1;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      padding: 14px 14px;
+      border-radius: 18px;
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .choice-btn:hover { transform: translateY(-2px); border-color: var(--purple); background: #faf5ff; }
+    .choice-btn.correct-picked {
+      background: #dcfce7;
+      border-color: var(--mint);
+      box-shadow: 0 5px 0 var(--mint-dark);
+      color: #065f46;
+    }
+    .choice-speaker {
+      width: 44px;
+      border-radius: 16px;
+      border: 2px solid #7dd3fc;
+      background: #e0f2fe;
+      cursor: pointer;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .choice-speaker:hover { background: #bae6fd; }
+
+    .typed-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      margin-top: 14px;
+      border-radius: 20px;
+      padding: 14px 18px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: popIn 0.25s ease;
+    }
+    .feedback-box.show { display: flex; }
+    .feedback-box.good {
+      background: #dcfce7;
+      border: 3px solid #10b981;
+      color: #065f46;
+    }
+    .feedback-box.hint {
+      background: #fef9c3;
+      border: 3px solid #f59e0b;
+      color: #78350f;
+    }
+
+    /* Celebration Box */
+    .celebrate-banner {
+      text-align: center;
+      padding: 20px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #fef08a 0%, #fbcfe8 50%, #bae6fd 100%);
+      border: 4px solid #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      margin-top: 14px;
+    }
+    .music-notes {
+      font-size: 2rem;
+      letter-spacing: 8px;
+      animation: noteBounce 0.7s ease-in-out infinite alternate;
+      margin-bottom: 8px;
+    }
+    @keyframes noteBounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #34d399, #38bdf8, #a78bfa);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* Trophy Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 20, 60, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 28px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px;
+      border: 5px solid #fde047;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .trophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .trophy-item {
+      background: #fffbeb;
+      border: 3px solid #f59e0b;
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+    }
+    .trophy-item.locked {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      opacity: 0.65;
+    }
+    .trophy-icon { font-size: 2.3rem; margin-bottom: 4px; }
+    .trophy-date { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+
+    /* Discreet Reset Button */
+    .reset-corner {
+      position: fixed;
+      bottom: 10px;
+      right: 12px;
+      z-index: 20;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(43,35,66,0.2);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .reset-corner:hover { background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="bg-deco" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand" id="homeBrand" title="Go Home">
+        <div class="brand-badge">🌈</div>
+        <span>BrainBuddy</span>
+        <span class="age-pill" id="agePill">Ages 6–8</span>
+      </div>
+      <div class="top-controls">
+        <button class="pill-btn active-toggle" id="voiceToggleBtn" type="button">🔊 Voice: ON</button>
+        <button class="pill-btn active-toggle" id="musicToggleBtn" type="button">🎵 Music: ON</button>
+        <button class="pill-btn trophy-btn" id="openTrophyBtn" type="button">🏆 Trophies (<span id="trophyCount">0</span>)</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="screen-setup" class="screen active">
+      <div class="card">
+        <h1 class="hero-title">Pick Your BrainBuddy! ✨</h1>
+        <p class="hero-sub">Choose a cute animal pal, give them a fun name, and pick your age group to start playing!</p>
+
+        <div class="animal-grid" id="animalPicker"></div>
+
+        <div class="setup-row">
+          <div class="input-box">
+            <label for="petNameInput">Give your pal a name:</label>
+            <input id="petNameInput" class="text-input" type="text" maxlength="16" placeholder="e.g. Mochi, Sparkle, Pip..." />
+          </div>
+          <div class="input-box">
+            <label>Pick your age group:</label>
+            <div class="age-cards">
+              <div class="age-card selected" data-age="6-8" id="age68">
+                <strong>Ages 6–8</strong>
+                <span>Auto-read voice + sing-along songs!</span>
+              </div>
+              <div class="age-card" data-age="9-12" id="age912">
+                <strong>Ages 9–12</strong>
+                <span>Cooler puzzles + trick flips!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <button class="btn btn-primary" id="startBtn" type="button">Let's Go Play! 🚀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: HUB (MOOD CHECK-IN + SUBJECT PICKER) -->
+    <section id="screen-hub" class="screen">
+      <div class="card">
+        <div id="hubStageMount"></div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <h2 style="font-size:1.35rem;">How are you feeling today?</h2>
+          <button class="read-btn" type="button" id="readMoodPromptBtn">🔊 Read to me</button>
+        </div>
+        <div class="mood-grid" id="moodGrid"></div>
+
+        <div class="input-box" style="margin-bottom:18px;">
+          <label for="mindInput">Want to tell your buddy what's on your mind? (Optional)</label>
+          <input id="mindInput" class="text-input" type="text" placeholder="Type a short note here..." />
+        </div>
+
+        <h2 style="font-size:1.4rem; margin-bottom:6px;">Pick a fun brain stretch!</h2>
+        <div class="subject-grid">
+          <div class="subject-panel maths">
+            <div class="subject-title">🧮 Maths</div>
+            <div class="lesson-list" id="mathsLessons"></div>
+          </div>
+          <div class="subject-panel reading">
+            <div class="subject-title">📚 Reading &amp; Writing</div>
+            <div class="lesson-list" id="readingLessons"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: LESSON / ACTIVITY -->
+    <section id="screen-lesson" class="screen">
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <button class="btn btn-soft btn-sm" id="backToHubBtn" type="button">⬅ Back to Map</button>
+          <span style="font-family:'Fredoka',sans-serif; font-weight:700; color:var(--purple-dark);" id="lessonBadge">Step 1</span>
+        </div>
+
+        <div id="lessonStageMount"></div>
+
+        <div class="progress-wrap">
+          <div class="progress-fill" id="lessonProgress"></div>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <h2 id="lessonTitle" style="font-size:1.55rem; color:var(--purple-dark);">Lesson</h2>
+          <button class="read-btn" id="readStepBtn" type="button">🔊 Read to me</button>
+        </div>
+        <p id="lessonPrompt" style="font-size:1.14rem; font-weight:700; line-height:1.5; margin:8px 0 10px;"></p>
+
+        <!-- LIVE ANIMATED VISUAL STAGE -->
+        <div class="visual-stage" id="visualStage"></div>
+
+        <!-- ANSWER AREA -->
+        <div id="interactionArea"></div>
+
+        <!-- FEEDBACK BOX -->
+        <div class="feedback-box" id="feedbackBox">
+          <span id="feedbackText"></span>
+          <button class="read-btn" id="readFeedbackBtn" type="button">🔊 Listen</button>
+        </div>
+
+        <!-- CELEBRATION AREA -->
+        <div id="celebrateArea"></div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:16px; gap:10px;" id="lessonNavRow"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TROPHY ROOM MODAL -->
+  <div class="modal-backdrop" id="trophyModal" role="dialog" aria-modal="true" aria-labelledby="trophyHeading">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h2 id="trophyHeading" style="font-size:1.7rem; color:#92400e;">🏆 Trophy Room of Brain Stretches</h2>
+        <button class="btn btn-soft btn-sm" id="closeTrophyBtn" type="button">Close ✖</button>
+      </div>
+      <p style="color:var(--muted); margin:6px 0 0;">Every try helps your brain grow stronger! Here are your happy wins:</p>
+      <div class="trophy-grid" id="trophyGrid"></div>
+    </div>
+  </div>
+
+  <button class="reset-corner" id="resetProfileBtn" type="button" title="Reset saved profile">Reset Profile</button>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'brainbuddy_v2_state';
+
+    const DEFAULT_STATE = {
+      setupDone: false,
+      animal: 'cat',
+      petName: 'Mochi',
+      ageGroup: '6-8',
+      voiceOn: true,
+      musicOn: true,
+      unlockedTricks: ['backflip'],
+      trophies: {}, // id -> { date, note }
+      completedLessons: [],
+      triesCount: 0
+    };
+
+    let state = loadState();
+    let currentLesson = null;
+    let currentStepIdx = 0; // 0 = story intro, 1..n = questions, last = done
+    let currentAudioCtx = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_STATE, ...parsed };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    // =========================================================================
+    // 2. CUSTOM ANIMATED SVG ANIMALS (Cat, Unicorn, Panda, Wolf)
+    // =========================================================================
+    const ANIMALS = {
+      cat: {
+        label: 'Cat',
+        defaultName: 'Mochi',
+        svg: () => `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="108" rx="34" ry="8" fill="rgba(0,0,0,0.12)"/>
+            <!-- Tail -->
+            <path d="M90 88 Q112 72 104 54" stroke="#f97316" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <!-- Body -->
+            <ellipse cx="60" cy="84" rx="30" ry="24" fill="#fb923c"/>
+            <ellipse cx="60" cy="88" rx="18" ry="15" fill="#ffedd5"/>
+            <!-- Ears -->
+            <polygon points="30,44 26,14 52,32" fill="#fb923c"/>
+            <polygon points="33,40 31,22 47,33" fill="#fda4af"/>
+            <polygon points="90,44 94,14 68,32" fill="#fb923c"/>
+            <polygon points="87,40 89,22 73,33" fill="#fda4af"/>
+            <!-- Head -->
+            <circle cx="60" cy="52" r="32" fill="#fb923c"/>
+            <!-- Stripes -->
+            <path d="M52 24 L55 34 M60 22 L60 33 M68 24 L65 34" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Cheeks -->
+            <circle cx="39" cy="59" r="6" fill="#fda4af" opacity="0.8"/>
+            <circle cx="81" cy="59" r="6" fill="#fda4af" opacity="0.8"/>
+            <!-- Eyes -->
+            <circle cx="46" cy="49" r="6" fill="#2b2342"/>
+            <circle cx="48" cy="47" r="2.2" fill="#fff"/>
+            <circle cx="74" cy="49" r="6" fill="#2b2342"/>
+            <circle cx="76" cy="47" r="2.2" fill="#fff"/>
+            <!-- Nose & Smile -->
+            <polygon points="56,56 64,56 60,61" fill="#f43f5e"/>
+            <path d="M52 63 Q60 70 68 63" stroke="#2b2342" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Whiskers -->
+            <path d="M24 54 L36 56 M24 62 L36 60 M96 54 L84 56 M96 62 L84 60" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
+            <!-- Paws -->
+            <ellipse cx="45" cy="102" rx="10" ry="7" fill="#ffedd5"/>
+            <ellipse cx="75" cy="102" rx="10" ry="7" fill="#ffedd5"/>
+          </svg>`
+      },
+      unicorn: {
+        label: 'Unicorn',
+        defaultName: 'Sparkle',
+        svg: () => `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="108" rx="34" ry="8" fill="rgba(0,0,0,0.12)"/>
+            <!-- Rainbow Tail -->
+            <path d="M88 86 Q112 80 108 62" stroke="#f472b6" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M88 90 Q114 88 112 72" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <!-- Body -->
+            <ellipse cx="60" cy="84" rx="28" ry="23" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+            <!-- Rainbow Mane -->
+            <path d="M36 38 Q22 46 28 62" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M34 44 Q18 56 26 70" stroke="#34d399" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M38 30 Q26 30 28 42" stroke="#a78bfa" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <!-- Ears -->
+            <polygon points="34,42 30,18 48,30" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+            <polygon points="86,42 90,18 72,30" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+            <!-- Horn -->
+            <polygon points="52,28 60,4 68,28" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+            <line x1="55" y1="20" x2="65" y2="17" stroke="#f59e0b" stroke-width="2"/>
+            <line x1="57" y1="13" x2="63" y2="11" stroke="#f59e0b" stroke-width="2"/>
+            <!-- Head -->
+            <circle cx="60" cy="52" r="30" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+            <!-- Cheeks -->
+            <circle cx="40" cy="59" r="6" fill="#fbcfe8"/>
+            <circle cx="80" cy="59" r="6" fill="#fbcfe8"/>
+            <!-- Eyes -->
+            <circle cx="47" cy="49" r="6" fill="#4c1d95"/>
+            <circle cx="49" cy="47" r="2.3" fill="#fff"/>
+            <circle cx="73" cy="49" r="6" fill="#4c1d95"/>
+            <circle cx="75" cy="47" r="2.3" fill="#fff"/>
+            <!-- Smile -->
+            <path d="M52 62 Q60 69 68 62" stroke="#db2777" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Hooves -->
+            <ellipse cx="46" cy="102" rx="9" ry="7" fill="#f472b6"/>
+            <ellipse cx="74" cy="102" rx="9" ry="7" fill="#38bdf8"/>
+          </svg>`
+      },
+      panda: {
+        label: 'Panda',
+        defaultName: 'Bambu',
+        svg: () => `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="108" rx="34" ry="8" fill="rgba(0,0,0,0.12)"/>
+            <!-- Ears -->
+            <circle cx="34" cy="28" r="12" fill="#1e293b"/>
+            <circle cx="86" cy="28" r="12" fill="#1e293b"/>
+            <!-- Body -->
+            <ellipse cx="60" cy="84" rx="31" ry="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M32 76 Q60 64 88 76 L88 86 Q60 76 32 86 Z" fill="#1e293b"/>
+            <!-- Head -->
+            <circle cx="60" cy="52" r="32" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <!-- Eye patches -->
+            <ellipse cx="45" cy="50" rx="10" ry="11" transform="rotate(-15 45 50)" fill="#1e293b"/>
+            <ellipse cx="75" cy="50" rx="10" ry="11" transform="rotate(15 75 50)" fill="#1e293b"/>
+            <!-- Eyes -->
+            <circle cx="46" cy="49" r="4.5" fill="#fff"/>
+            <circle cx="46" cy="49" r="2.2" fill="#1e293b"/>
+            <circle cx="74" cy="49" r="4.5" fill="#fff"/>
+            <circle cx="74" cy="49" r="2.2" fill="#1e293b"/>
+            <!-- Cheeks -->
+            <circle cx="37" cy="61" r="5" fill="#fda4af" opacity="0.8"/>
+            <circle cx="83" cy="61" r="5" fill="#fda4af" opacity="0.8"/>
+            <!-- Nose & Smile -->
+            <ellipse cx="60" cy="58" rx="5.5" ry="4" fill="#1e293b"/>
+            <path d="M52 65 Q60 71 68 65" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Paws -->
+            <ellipse cx="44" cy="102" rx="11" ry="7" fill="#1e293b"/>
+            <ellipse cx="76" cy="102" rx="11" ry="7" fill="#1e293b"/>
+          </svg>`
+      },
+      wolf: {
+        label: 'Wolf',
+        defaultName: 'Luna',
+        svg: () => `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="108" rx="34" ry="8" fill="rgba(0,0,0,0.12)"/>
+            <!-- Fluffy Tail -->
+            <path d="M88 86 Q114 70 104 52" stroke="#64748b" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <circle cx="104" cy="52" r="7" fill="#f1f5f9"/>
+            <!-- Body -->
+            <ellipse cx="60" cy="84" rx="29" ry="23" fill="#64748b"/>
+            <ellipse cx="60" cy="87" rx="17" ry="15" fill="#e2e8f0"/>
+            <!-- Ears -->
+            <polygon points="30,44 26,12 52,32" fill="#64748b"/>
+            <polygon points="34,40 31,20 47,33" fill="#cbd5e1"/>
+            <polygon points="90,44 94,12 68,32" fill="#64748b"/>
+            <polygon points="86,40 89,20 73,33" fill="#cbd5e1"/>
+            <!-- Head -->
+            <circle cx="60" cy="52" r="31" fill="#64748b"/>
+            <!-- Cheek fluff -->
+            <polygon points="28,54 38,44 46,66" fill="#e2e8f0"/>
+            <polygon points="92,54 82,44 74,66" fill="#e2e8f0"/>
+            <ellipse cx="60" cy="60" rx="18" ry="14" fill="#e2e8f0"/>
+            <!-- Eyes -->
+            <circle cx="46" cy="48" r="6" fill="#0f172a"/>
+            <circle cx="48" cy="46" r="2.2" fill="#38bdf8"/>
+            <circle cx="74" cy="48" r="6" fill="#0f172a"/>
+            <circle cx="76" cy="46" r="2.2" fill="#38bdf8"/>
+            <!-- Nose & Smile -->
+            <polygon points="55,56 65,56 60,62" fill="#0f172a"/>
+            <path d="M52 65 Q60 72 68 65" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Paws -->
+            <ellipse cx="46" cy="102" rx="10" ry="7" fill="#e2e8f0"/>
+            <ellipse cx="74" cy="102" rx="10" ry="7" fill="#e2e8f0"/>
+          </svg>`
+      }
+    };
+
+    // =========================================================================
+    // 3. TRICKS, MOODS & TROPHIES (Simple, Kid-Friendly Words)
+    // =========================================================================
+    const TRICKS = [
+      { id: 'backflip', label: 'Happy Backflip', emoji: '🤸', anim: 'trick-backflip', line: (n) => `${n} does a happy backflip!` },
+      { id: 'dance', label: 'Silly Dance', emoji: '💃', anim: 'trick-dance', line: (n) => `${n} does a silly wiggle dance!` },
+      { id: 'spin', label: 'Super Spin', emoji: '🌀', anim: 'trick-spin', line: (n) => `${n} zooms in a super spin!` },
+      { id: 'highfive', label: 'Mega High-Five', emoji: '✋', anim: 'trick-highfive', line: (n) => `${n} gives you a mega high-five!` }
+    ];
+
+    const MOODS = [
+      { id: 'ready', emoji: '😄', label: 'Ready to play', reply: (n) => `Yay! ${n} is jumping up and down! Let's play!` },
+      { id: 'stuck', emoji: '🤔', label: 'A little stuck', reply: (n) => `That is okay! ${n} will help you step by step.` },
+      { id: 'slow', emoji: '😊', label: 'Need a slow start', reply: (n) => `No rush at all. ${n} is right here with you.` },
+      { id: 'try', emoji: '🌟', label: 'Want to try', reply: (n) => `Awesome! ${n} loves trying new brain stretches with you!` }
+    ];
+
+    const TROPHY_DEFS = [
+      { id: 'first_stretch', icon: '🌱', title: 'First Brain Stretch', note: 'You tried your first puzzle!' },
+      { id: 'pizza_pal', icon: '🍕', title: 'Pizza Party Pro', note: 'You shared pizza slices like a star!' },
+      { id: 'pattern_pal', icon: '🚂', title: 'Pattern Spotter', note: 'You spotted the hopping number pattern!' },
+      { id: 'mystery_pal', icon: '🎁', title: 'Mystery Box Hero', note: 'You opened the mystery math chest!' },
+      { id: 'story_pal', icon: '🏰', title: 'Story Maker', note: 'You built a super fun story!' },
+      { id: 'word_pal', icon: '🔍', title: 'Word Detective', note: 'You found the hidden word clues!' },
+      { id: 'sentence_pal', icon: '✨', title: 'Sentence Wizard', note: 'You put magic sentences together!' },
+      { id: 'master_older', icon: '🚀', title: 'Master Puzzle Breaker', note: 'You beat a cool 9–12 challenge!' }
+    ];
+
+    // =========================================================================
+    // 4. LESSONS (Distinct 6–8 vs 9–12 Questions & Language)
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: 'pizza', subject: 'maths', icon: '🍕',
+        title: 'Pizza Party', desc: 'Share yummy slices', trophy: 'pizza_pal', unlockTrick: 'dance',
+        visual: 'pizza',
+        getData: (age) => age === '6-8' ? {
+          story: 'Yum! We have 4 pizza slices at our party. Tap the slices to count them!',
+          rhyme: 'Pizza, pizza, hip hooray! You shared the slices the happy way!',
+          steps: [
+            { type: 'choice', q: 'We have 4 slices. You eat 1 slice. How many are left?', options: ['2 slices', '3 slices', '4 slices'], answer: '3 slices', hint: 'Good try! Tap 1 slice away and count the rest!' },
+            { type: 'choice', q: 'Half of 4 pizza slices is...', options: ['1 slice', '2 slices', '3 slices'], answer: '2 slices', hint: 'Let\'s look together: split 4 into 2 equal piles!' },
+            { type: 'text', q: 'Type the number: 2 slices plus 2 slices =', answer: ['4', 'four'], placeholder: 'Type a number', hint: 'Count 2 on one hand and 2 on the other!' }
+          ]
+        } : {
+          story: 'Our squad ordered a giant 8-slice pizza. Fractions help everyone get a fair share!',
+          rhyme: 'Boom! Fraction master unlocked!',
+          steps: [
+            { type: 'choice', q: 'You eat 2 out of 8 slices. What fraction is 2/8 simplified?', options: ['1/2', '1/4', '3/4'], answer: '1/4', hint: 'Nice brain stretch! Divide top and bottom by 2.' },
+            { type: 'choice', q: 'If 3/8 of the pizza is gone, how much is left?', options: ['4/8', '5/8', '6/8'], answer: '5/8', hint: '8 minus 3 gives the slices still on the plate!' },
+            { type: 'text', q: 'Half of 12 slices is how many slices?', answer: ['6', 'six'], placeholder: 'Type a number', hint: 'Split 12 evenly into 2 groups.' }
+          ]
+        }
+      },
+      {
+        id: 'patterns', subject: 'maths', icon: '🚂',
+        title: 'Number Patterns', desc: 'Hopping number train', trophy: 'pattern_pal', unlockTrick: 'spin',
+        visual: 'train',
+        getData: (age) => age === '6-8' ? {
+          story: 'Choo-choo! The number train loves to hop! Watch the cars bounce.',
+          rhyme: 'Choo-choo, woo-hoo! You found the pattern through and through!',
+          steps: [
+            { type: 'choice', seq: [2, 4, 6, '?'], q: 'What number comes next on the train?', options: ['7', '8', '10'], answer: '8', hint: 'Count by 2s: 2, 4, 6, ...' },
+            { type: 'text', seq: [5, 10, 15, '?'], q: 'Type the next number: 5, 10, 15, ...', answer: ['20', 'twenty'], placeholder: 'Type a number', hint: 'Add 5 more to 15!' }
+          ]
+        } : {
+          story: 'This turbo train jumps using sneaky rules! Spot the hop between each car.',
+          rhyme: 'Pattern cracked! Your brain is on turbo mode!',
+          steps: [
+            { type: 'choice', seq: [3, 6, 12, '?'], q: 'Each car doubles! What comes next?', options: ['18', '24', '20'], answer: '24', hint: 'Try 12 times 2!' },
+            { type: 'text', seq: [4, 9, 14, '?'], q: 'Type the next number: 4, 9, 14, ...', answer: ['19'], placeholder: 'Type a number', hint: 'Each car jumps up by +5.' }
+          ]
+        }
+      },
+      {
+        id: 'mystery', subject: 'maths', icon: '🎁',
+        title: 'Mystery Math', desc: 'Open the magic box', trophy: 'mystery_pal', unlockTrick: 'highfive',
+        visual: 'chest',
+        getData: (age) => age === '6-8' ? {
+          story: 'Shake, shake! A mystery box is hiding a happy number inside!',
+          rhyme: 'Pop goes the box, hooray hooray! You solved the mystery today!',
+          steps: [
+            { type: 'choice', q: 'I have 3 stars. You give me 2 more. How many stars?', options: ['4', '5', '6'], answer: '5', hint: 'Start at 3 and count up 2!' },
+            { type: 'text', q: 'Mystery number + 1 = 7. What is it?', answer: ['6', 'six'], placeholder: 'Type a number', hint: 'What number comes right before 7?' }
+          ]
+        } : {
+          story: 'The locked treasure box only opens for sharp thinkers. Find the missing number!',
+          rhyme: 'Treasure unlocked! Cool victory flip!',
+          steps: [
+            { type: 'choice', q: 'Mystery × 4 = 28. What is the mystery number?', options: ['6', '7', '8'], answer: '7', hint: 'Count by 4s up to 28!' },
+            { type: 'text', q: '3 × 5 + 4 = ?', answer: ['19'], placeholder: 'Type a number', hint: 'Multiply 3 × 5 first, then add 4.' }
+          ]
+        }
+      },
+      {
+        id: 'story', subject: 'reading', icon: '🏰',
+        title: 'Story Builder', desc: 'Make a silly tale', trophy: 'story_pal', unlockTrick: 'dance',
+        visual: 'story',
+        getData: (age) => age === '6-8' ? {
+          story: 'Let\'s build a silly pop-up story! Pick a fun word to see a picture pop up!',
+          rhyme: 'La la la, what a tale! Your story magic cannot fail!',
+          steps: [
+            { type: 'choice', q: 'Where does our buddy go today?', options: ['🏰 Castle', '🚀 Rocket', '🌈 Rainbow'], answer: '🏰 Castle', anyWins: true, hint: 'Pick any place you like!' },
+            { type: 'choice', q: 'Who is the story about?', options: ['🐶 A happy dog', '🐉 A tiny dragon', '🦆 A silly duck'], answer: '🐉 A tiny dragon', anyWins: true, hint: 'Every choice makes a great story!' }
+          ]
+        } : {
+          story: 'Great stories have a setting, a twist, and vivid action words!',
+          rhyme: 'Plot twist complete! Best author in the room!',
+          steps: [
+            { type: 'choice', q: 'Which word makes a story sound more exciting than "walked"?', options: ['went', 'zoomed', 'was'], answer: 'zoomed', hint: 'Pick the word with the most action energy!' },
+            { type: 'text', q: 'Type one describing word (adjective) for a rocket:', answer: [], anyText: true, placeholder: 'e.g. shiny, fast, purple', hint: 'Think of a colour or speed word!' }
+          ]
+        }
+      },
+      {
+        id: 'detective', subject: 'reading', icon: '🔍',
+        title: 'Word Detective', desc: 'Spot the word clue', trophy: 'word_pal', unlockTrick: 'spin',
+        visual: 'detective',
+        getData: (age) => age === '6-8' ? {
+          story: 'Grab your magnifying glass! Let\'s look closely at the letter bubbles.',
+          rhyme: 'Zoom zoom, peek-a-boo! Word detective, way to go you!',
+          steps: [
+            { type: 'choice', letters: ['C', 'A', 'T'], q: 'Which word rhymes with CAT?', options: ['HAT', 'DOG', 'SUN'], answer: 'HAT', hint: 'Listen for the "-at" sound at the end!' },
+            { type: 'text', letters: ['S', 'U', 'N'], q: 'Type the first letter of SUN:', answer: ['s'], placeholder: 'Type 1 letter', hint: 'It makes the "sss" sound!' }
+          ]
+        } : {
+          story: 'Scan the clue bubbles to crack the hidden word puzzle!',
+          rhyme: 'Case closed, Word Detective Pro!',
+          steps: [
+            { type: 'choice', letters: ['B', 'R', 'A', 'V', 'E'], q: 'Which word means almost the same as "BRAVE"?', options: ['Sleepy', 'Bold', 'Tiny'], answer: 'Bold', hint: 'Someone brave is ready to try big things!' },
+            { type: 'text', letters: ['H', 'A', 'P', 'P', 'Y'], q: 'Type the opposite of "FAST":', answer: ['slow'], placeholder: 'Type a word', hint: 'Like a gentle turtle!' }
+          ]
+        }
+      },
+      {
+        id: 'sentence', subject: 'reading', icon: '✨',
+        title: 'Sentence Magic', desc: 'Put words in place', trophy: 'sentence_pal', unlockTrick: 'highfive',
+        visual: 'ribbon',
+        getData: (age) => age === '6-8' ? {
+          story: 'Tap the magic word that fits right on the ribbon!',
+          rhyme: 'Sparkle sparkle, magic word! That is the best one I have heard!',
+          steps: [
+            { type: 'choice', words: ['The', 'cat', 'can', '___'], q: 'Pick the word that fits:', options: ['jump', 'purple', 'table'], answer: 'jump', hint: 'Cats love to leap up high!' },
+            { type: 'choice', words: ['I', 'love', 'to', '___'], q: 'Pick a happy ending for the sentence:', options: ['play', 'chair', 'very'], answer: 'play', hint: 'Choose an action word!' }
+          ]
+        } : {
+          story: 'Drop the strongest word magnet into the blank to level up this sentence!',
+          rhyme: 'Sentence magic complete!',
+          steps: [
+            { type: 'choice', words: ['She', '___', 'the', 'puzzle!'], q: 'Choose the best past-tense verb:', options: ['solve', 'solved', 'solving'], answer: 'solved', hint: 'It already happened!' },
+            { type: 'text', words: ['A', 'sentence', 'ends', 'with', 'a', '___'], q: 'Type a full stop symbol ( . ) or exclamation ( ! ):', answer: ['.', '!', 'full stop', 'period', 'exclamation'], placeholder: 'Type . or !', hint: 'Look at the end of this question!' }
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 5. VOICE (Web Speech API) & MUSIC (Web Audio API)
+    // =========================================================================
+    let speechReady = 'speechSynthesis' in window;
+
+    function speakText(text, btnEl = null) {
+      if (!speechReady || !state.voiceOn) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.ageGroup === '6-8' ? 0.88 : 1.0;
+        utter.pitch = state.ageGroup === '6-8' ? 1.18 : 1.02;
+        if (btnEl) {
+          btnEl.classList.add('speaking');
+          utter.onend = () => btnEl.classList.remove('speaking');
+          utter.onerror = () => btnEl.classList.remove('speaking');
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) { /* ignore speech errors */ }
+    }
+
+    function autoSpeakIfYoung(text) {
+      if (state.voiceOn && state.ageGroup === '6-8') {
+        speakText(text);
+      }
+    }
+
+    function getAudioCtx() {
+      if (!currentAudioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) currentAudioCtx = new AC();
+      }
+      return currentAudioCtx;
+    }
+
+    function playNotes(notes, tempo = 0.16) {
+      if (!state.musicOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') ctx.resume();
+      let now = ctx.currentTime + 0.04;
+      notes.forEach(([freq, dur]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = state.ageGroup === '6-8' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur * tempo);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur * tempo + 0.02);
+        now += dur * tempo;
+      });
+    }
+
+    function playQuickWin() {
+      if (state.ageGroup === '6-8') {
+        playNotes([[523,1],[659,1],[784,1],[1046,2]], 0.13);
+      } else {
+        playNotes([[587,1],[880,2]], 0.12);
+      }
+    }
+
+    function playBigCelebration() {
+      if (state.ageGroup === '6-8') {
+        // Richer, joyful musical fanfare for 6–8!
+        playNotes([
+          [523,1],[523,1],[659,1],[784,1.5],
+          [659,1],[784,1],[1046,2],
+          [784,1],[880,1],[784,1],[659,1],[523,2.5]
+        ], 0.16);
+      } else {
+        // Cooler, snappy victory chord for 9–12
+        playNotes([[440,1],[554,1],[659,1],[880,2.5]], 0.12);
+      }
+    }
+
+    // =========================================================================
+    // 6. ANIMAL STAGE & REAL TRICK ANIMATION ENGINE
+    // =========================================================================
+    function renderStage(mountId, initialMessage) {
+      const mount = document.getElementById(mountId);
+      const animalSvg = ANIMALS[state.animal].svg();
+      const trickButtons = TRICKS.map(t => {
+        const unlocked = state.unlockedTricks.includes(t.id);
+        return `<button class="trick-btn ${unlocked ? '' : 'locked'}" data-trick="${t.id}" type="button" ${unlocked ? '' : 'disabled'}>
+          ${unlocked ? t.emoji : '🔒'} ${t.label}
+        </button>`;
+      }).join('');
+
+      mount.innerHTML = `
+        <div class="stage-box">
+          <div class="pet-arena">
+            <div class="fx-layer" id="${mountId}-fx"></div>
+            <div class="pet-actor trick-idle" id="${mountId}-actor" title="Tap me!">${animalSvg}</div>
+          </div>
+          <div class="speech-col">
+            <div class="speech-bubble">
+              <div class="speech-text" id="${mountId}-speech">${initialMessage}</div>
+              <button class="read-btn" type="button" id="${mountId}-read">🔊 Read</button>
+            </div>
+            <div class="trick-bar">${trickButtons}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById(`${mountId}-read`).onclick = (e) => {
+        speakText(document.getElementById(`${mountId}-speech`).textContent, e.currentTarget);
+      };
+      document.getElementById(`${mountId}-actor`).onclick = () => triggerTrick(mountId, 'backflip');
+      mount.querySelectorAll('.trick-btn:not(.locked)').forEach(btn => {
+        btn.onclick = () => triggerTrick(mountId, btn.dataset.trick);
+      });
+    }
+
+    function triggerTrick(mountId, trickId, customLine = null) {
+      const trick = TRICKS.find(t => t.id === trickId) || TRICKS[0];
+      const actor = document.getElementById(`${mountId}-actor`);
+      const speech = document.getElementById(`${mountId}-speech`);
+      const fx = document.getElementById(`${mountId}-fx`);
+      if (!actor) return;
+
+      // Reset & replay CSS keyframe animation
+      actor.classList.remove('trick-idle', 'trick-backflip', 'trick-dance', 'trick-spin', 'trick-highfive');
+      void actor.offsetWidth;
+      actor.classList.add(trick.anim);
+
+      const line = customLine || trick.line(state.petName);
+      if (speech) speech.textContent = line;
+
+      // Spawn sparkles / musical notes
+      if (fx) {
+        const icons = state.ageGroup === '6-8' ? ['🎵','✨','⭐','🎶','💖'] : ['✨','⚡','⭐','🔥','🎉'];
+        fx.innerHTML = '';
+        for (let i = 0; i < 7; i++) {
+          const span = document.createElement('span');
+          span.className = 'fx-pop';
+          span.textContent = icons[i % icons.length];
+          const angle = (Math.PI * 2 * i) / 7;
+          span.style.setProperty('--tx', `${Math.cos(angle) * 72}px`);
+          span.style.setProperty('--ty', `${Math.sin(angle) * 62 - 14}px`);
+          span.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
+          fx.appendChild(span);
+        }
+      }
+
+      setTimeout(() => {
+        actor.classList.remove(trick.anim);
+        actor.classList.add('trick-idle');
+      }, 1500);
+    }
+
+    // =========================================================================
+    // 7. VISUAL STAGE RENDERERS (Pizza, Train, Chest, Story, Detective, Ribbon)
+    // =========================================================================
+    function renderVisualStage(lesson, step, celebrate = false) {
+      const stage = document.getElementById('visualStage');
+      if (lesson.visual === 'pizza') {
+        const slices = state.ageGroup === '6-8' ? 4 : 8;
+        let paths = '';
+        for (let i = 0; i < slices; i++) {
+          const a1 = (Math.PI * 2 * i) / slices;
+          const a2 = (Math.PI * 2 * (i + 1)) / slices;
+          const x1 = 100 + 82 * Math.cos(a1), y1 = 100 + 82 * Math.sin(a1);
+          const x2 = 100 + 82 * Math.cos(a2), y2 = 100 + 82 * Math.sin(a2);
+          const large = slices === 1 ? 1 : 0;
+          paths += `<g class="pizza-slice" onclick="this.classList.toggle('picked')">
+            <path d="M100 100 L${x1} ${y1} A82 82 0 ${large} 1 ${x2} ${y2} Z" fill="#facc15" stroke="#b45309" stroke-width="4"/>
+            <circle cx="${100 + 48 * Math.cos((a1+a2)/2)}" cy="${100 + 48 * Math.sin((a1+a2)/2)}" r="7" fill="#ef4444"/>
+          </g>`;
+        }
+        const dancers = celebrate ? `
+          <span class="mini-pizza" style="top:14px;left:18px;">🍕</span>
+          <span class="mini-pizza" style="top:20px;right:20px;animation-delay:0.2s;">🍕</span>
+          <span class="mini-pizza" style="bottom:12px;left:32px;animation-delay:0.4s;">🎉</span>
+          <span class="mini-pizza" style="bottom:14px;right:28px;animation-delay:0.1s;">🍕</span>
+        ` : '';
+        stage.innerHTML = `${dancers}
+          <svg width="170" height="170" viewBox="0 0 200 200">${paths}</svg>
+          <small style="font-weight:700;color:#92400e;">Tap pizza slices to count them!</small>`;
+      } else if (lesson.visual === 'train') {
+        const seq = step?.seq || (state.ageGroup === '6-8' ? [2,4,6,'?'] : [3,6,12,'?']);
+        stage.innerHTML = `<div class="train-row">
+          <span style="font-size:2.4rem;">🚂</span>
+          ${seq.map(n => `<div class="train-car ${n==='?'?'mystery':''}">${n}</div>`).join('')}
+        </div>`;
+      } else if (lesson.visual === 'chest') {
+        stage.innerHTML = `<div class="chest-wrap ${celebrate?'opened':''}">${celebrate ? '🎁✨' : '🧰'}</div>
+          <small style="font-weight:700;color:var(--purple-dark);margin-top:6px;">${celebrate ? 'Woo-hoo! It opened!' : 'Think to unlock the magic box!'}</small>`;
+      } else if (lesson.visual === 'story') {
+        stage.innerHTML = `<div class="story-scene">
+          <span class="story-prop">📖</span>
+          <span class="story-prop" style="animation-delay:0.15s;">🏰</span>
+          <span class="story-prop" style="animation-delay:0.3s;">🌈</span>
+          <span class="story-prop" style="animation-delay:0.45s;">🚀</span>
+        </div>`;
+      } else if (lesson.visual === 'detective') {
+        const letters = step?.letters || ['C','A','T'];
+        stage.innerHTML = `<div class="detective-stage">
+          <span class="mag-glass">🔍</span>
+          ${letters.map(l => `<div class="letter-bubble">${l}</div>`).join('')}
+        </div>`;
+      } else if (lesson.visual === 'ribbon') {
+        const words = step?.words || ['The','cat','can','___'];
+        stage.innerHTML = `<div class="ribbon-stage">
+          ${words.map(w => `<span class="word-magnet ${w==='___'?'blank':''}">${w}</span>`).join('')}
+        </div>`;
+      }
+    }
+
+    // =========================================================================
+    // 8. NAVIGATION & RENDERING
+    // =========================================================================
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncHeaderUI() {
+      document.body.classList.toggle('mode-9-12', state.ageGroup === '9-12');
+      document.getElementById('agePill').textContent = state.ageGroup === '6-8' ? 'Ages 6–8 • Musical' : 'Ages 9–12 • Challenge';
+      const vBtn = document.getElementById('voiceToggleBtn');
+      vBtn.textContent = state.voiceOn ? '🔊 Voice: ON' : '🔇 Voice: OFF';
+      vBtn.className = `pill-btn ${state.voiceOn ? 'active-toggle' : 'off-toggle'}`;
+
+      const mBtn = document.getElementById('musicToggleBtn');
+      mBtn.textContent = state.musicOn ? '🎵 Music: ON' : '🔇 Music: OFF';
+      mBtn.className = `pill-btn ${state.musicOn ? 'active-toggle' : 'off-toggle'}`;
+
+      document.getElementById('trophyCount').textContent = Object.keys(state.trophies).length;
+    }
+
+    function renderSetup() {
+      const picker = document.getElementById('animalPicker');
+      picker.innerHTML = Object.entries(ANIMALS).map(([key, a]) => `
+        <div class="animal-choice ${state.animal === key ? 'selected' : ''}" data-animal="${key}">
+          ${a.svg()}
+          <div class="animal-choice-name">${a.label}</div>
+        </div>
+      `).join('');
+
+      picker.querySelectorAll('.animal-choice').forEach(el => {
+        el.onclick = () => {
+          state.animal = el.dataset.animal;
+          const nameInput = document.getElementById('petNameInput');
+          if (!nameInput.value.trim()) nameInput.placeholder = `e.g. ${ANIMALS[state.animal].defaultName}`;
+          renderSetup();
+        };
+      });
+
+      document.querySelectorAll('.age-card').forEach(c => {
+        const active = c.dataset.age === state.ageGroup;
+        c.classList.toggle('selected', active);
+        c.classList.toggle('older', active && state.ageGroup === '9-12');
+        c.onclick = () => {
+          state.ageGroup = c.dataset.age;
+          // Distinct default: Auto-read ON for 6–8, OFF for 9–12
+          state.voiceOn = state.ageGroup === '6-8';
+          renderSetup();
+          syncHeaderUI();
+        };
+      });
+    }
+
+    function renderHub() {
+      syncHeaderUI();
+      renderStage('hubStageMount', `Hi friend! I am ${state.petName}! How are you feeling today?`);
+      autoSpeakIfYoung(`Hi friend! I am ${state.petName}! How are you feeling today?`);
+
+      const moodGrid = document.getElementById('moodGrid');
+      moodGrid.innerHTML = MOODS.map(m => `
+        <button class="mood-btn" type="button" data-mood="${m.id}">
+          <span class="emoji">${m.emoji}</span>
+          <span>${m.label}</span>
+        </button>
+      `).join('');
+      moodGrid.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.onclick = () => {
+          moodGrid.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          const m = MOODS.find(x => x.id === btn.dataset.mood);
+          triggerTrick('hubStageMount', 'highfive', m.reply(state.petName));
+          autoSpeakIfYoung(m.reply(state.petName));
+        };
+      });
+
+      const renderList = (subj, targetId) => {
+        const el = document.getElementById(targetId);
+        el.innerHTML = LESSONS.filter(l => l.subject === subj).map(l => {
+          const done = state.completedLessons.includes(l.id);
+          return `<button class="lesson-btn" type="button" data-lesson="${l.id}">
+            <div class="lesson-icon">${l.icon}</div>
+            <div class="lesson-meta">
+              <strong>${l.title} ${done ? '✅' : ''}</strong>
+              <span>${l.desc}</span>
+            </div>
+          </button>`;
+        }).join('');
+        el.querySelectorAll('.lesson-btn').forEach(b => {
+          b.onclick = () => startLesson(b.dataset.lesson);
+        });
+      };
+      renderList('maths', 'mathsLessons');
+      renderList('reading', 'readingLessons');
+    }
+
+    // =========================================================================
+    // 9. LESSON LOOP
+    // =========================================================================
+    function startLesson(lessonId) {
+      currentLesson = LESSONS.find(l => l.id === lessonId);
+      currentStepIdx = 0;
+      showScreen('screen-lesson');
+      renderStage('lessonStageMount', `Let's play ${currentLesson.title} together!`);
+      renderLessonStep();
+    }
+
+    function renderLessonStep() {
+      const data = currentLesson.getData(state.ageGroup);
+      const totalSteps = data.steps.length + 1;
+      const pct = Math.round((currentStepIdx / totalSteps) * 100);
+      document.getElementById('lessonProgress').style.width = `${pct}%`;
+      document.getElementById('lessonTitle').textContent = `${currentLesson.icon} ${currentLesson.title}`;
+      document.getElementById('feedbackBox').className = 'feedback-box';
+      document.getElementById('celebrateArea').innerHTML = '';
+
+      const interaction = document.getElementById('interactionArea');
+      const navRow = document.getElementById('lessonNavRow');
+      interaction.innerHTML = '';
+      navRow.innerHTML = '';
+
+      // STEP 0: STORY INTRO
+      if (currentStepIdx === 0) {
+        document.getElementById('lessonBadge').textContent = 'Story Time';
+        document.getElementById('lessonPrompt').textContent = data.story;
+        renderVisualStage(currentLesson, null, false);
+        autoSpeakIfYoung(data.story);
+
+        navRow.innerHTML = `<button class="btn btn-green" id="goPracticeBtn" type="button">Let's Try! ▶</button>`;
+        document.getElementById('goPracticeBtn').onclick = () => {
+          currentStepIdx = 1;
+          renderLessonStep();
+        };
+        return;
+      }
+
+      // CELEBRATION STEP
+      if (currentStepIdx > data.steps.length) {
+        document.getElementById('lessonProgress').style.width = '100%';
+        document.getElementById('lessonBadge').textContent = 'All Done! 🎉';
+        document.getElementById('lessonPrompt').textContent = data.rhyme;
+        renderVisualStage(currentLesson, null, true);
+
+        // Award Trophy & Unlock Trick
+        const today = new Date().toLocaleDateString();
+        if (!state.trophies.first_stretch) {
+          state.trophies.first_stretch = { date: today, note: 'You finished your very first brain stretch!' };
+        }
+        state.trophies[currentLesson.trophy] = { date: today, note: `Awesome job on ${currentLesson.title}!` };
+        if (state.ageGroup === '9-12' && !state.trophies.master_older) {
+          state.trophies.master_older = { date: today, note: 'You beat a cool 9–12 challenge!' };
+        }
+        if (!state.unlockedTricks.includes(currentLesson.unlockTrick)) {
+          state.unlockedTricks.push(currentLesson.unlockTrick);
+        }
+        if (!state.completedLessons.includes(currentLesson.id)) {
+          state.completedLessons.push(currentLesson.id);
+        }
+        saveState();
+        syncHeaderUI();
+
+        triggerTrick('lessonStageMount', 'backflip', `${state.petName} does a happy backflip! You did it!`);
+        playBigCelebration();
+        autoSpeakIfYoung(data.rhyme);
+
+        const trickObj = TRICKS.find(t => t.id === currentLesson.unlockTrick);
+        document.getElementById('celebrateArea').innerHTML = `
+          <div class="celebrate-banner">
+            ${state.ageGroup === '6-8' ? '<div class="music-notes">🎵 🎶 ⭐ 🎵</div>' : '<div class="music-notes">⚡ 🏆 ✨</div>'}
+            <h3 style="font-size:1.55rem; color:var(--purple-dark);">${data.rhyme}</h3>
+            <p style="font-weight:700; margin:8px 0;">New trick unlocked: <strong>${trickObj.emoji} ${trickObj.label}</strong>! Tap it on the stage above!</p>
+          </div>
+        `;
+        navRow.innerHTML = `<button class="btn btn-purple" id="finishLessonBtn" type="button">Pick Another Game 🌈</button>`;
+        document.getElementById('finishLessonBtn').onclick = () => { showScreen('screen-hub'); renderHub(); };
+        return;
+      }
+
+      // PRACTICE STEP
+      const step = data.steps[currentStepIdx - 1];
+      document.getElementById('lessonBadge').textContent = `Puzzle ${currentStepIdx} of ${data.steps.length}`;
+      document.getElementById('lessonPrompt').textContent = step.q;
+      renderVisualStage(currentLesson, step, false);
+      autoSpeakIfYoung(step.q);
+
+      if (step.type === 'choice') {
+        interaction.innerHTML = `<div class="choices-grid">${step.options.map((opt, idx) => `
+          <div class="choice-wrap">
+            <button class="choice-btn" type="button" data-idx="${idx}">${opt}</button>
+            <button class="choice-speaker" type="button" data-say="${opt.replace(/"/g, '&quot;')}" title="Hear this choice">🔊</button>
+          </div>
+        `).join('')}</div>`;
+
+        interaction.querySelectorAll('.choice-speaker').forEach(sp => {
+          sp.onclick = () => speakText(sp.dataset.say);
+        });
+        interaction.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.onclick = () => {
+            const val = step.options[Number(btn.dataset.idx)];
+            const ok = step.anyWins || val === step.answer;
+            handleAnswer(ok, step.hint, btn, data.steps.length);
+          };
+        });
+      } else {
+        interaction.innerHTML = `<div class="typed-row">
+          <input class="text-input" id="typedAns" style="flex:1;min-width:180px;" type="text" placeholder="${step.placeholder || 'Type your answer'}" />
+          <button class="btn btn-blue" id="checkTypedBtn" type="button">Check! ✨</button>
+        </div>`;
+        const check = () => {
+          const val = document.getElementById('typedAns').value.trim().toLowerCase();
+          const ok = step.anyText ? val.length > 0 : step.answer.includes(val);
+          handleAnswer(ok, step.hint, null, data.steps.length);
+        };
+        document.getElementById('checkTypedBtn').onclick = check;
+        document.getElementById('typedAns').onkeydown = (e) => { if (e.key === 'Enter') check(); };
+      }
+    }
+
+    function handleAnswer(isCorrect, hintText, btnEl, totalQ) {
+      state.triesCount++;
+      saveState();
+      const box = document.getElementById('feedbackBox');
+      const txt = document.getElementById('feedbackText');
+      const navRow = document.getElementById('lessonNavRow');
+
+      if (isCorrect) {
+        if (btnEl) btnEl.classList.add('correct-picked');
+        const msg = state.ageGroup === '6-8'
+          ? `Yay! ${state.petName} does a happy backflip!`
+          : `Boom! Nailed it! ${state.petName} pulls off a victory flip!`;
+        txt.textContent = msg;
+        box.className = 'feedback-box show good';
+        playQuickWin();
+        triggerTrick('lessonStageMount', 'backflip', msg);
+        renderVisualStage(currentLesson, null, true);
+        autoSpeakIfYoung(msg);
+
+        navRow.innerHTML = `<button class="btn btn-green" id="nextStepBtn" type="button">${currentStepIdx >= totalQ ? 'See My Prize! 🎉' : 'Next Puzzle ▶'}</button>`;
+        document.getElementById('nextStepBtn').onclick = () => {
+          currentStepIdx++;
+          renderLessonStep();
+        };
+      } else {
+        const msg = `Good try! Let's look together. Clue: ${hintText}`;
+        txt.textContent = msg;
+        box.className = 'feedback-box show hint';
+        triggerTrick('lessonStageMount', 'dance', `Nice brain stretch! ${hintText}`);
+        autoSpeakIfYoung(msg);
+      }
+    }
+
+    // =========================================================================
+    // 10. TROPHY ROOM MODAL & WIRE-UP
+    // =========================================================================
+    function renderTrophies() {
+      const grid = document.getElementById('trophyGrid');
+      grid.innerHTML = TROPHY_DEFS.map(t => {
+        const earned = state.trophies[t.id];
+        return `<div class="trophy-item ${earned ? '' : 'locked'}">
+          <div class="trophy-icon">${earned ? t.icon : '🔒'}</div>
+          <strong>${t.title}</strong>
+          <div style="font-size:0.86rem;color:var(--muted);margin-top:4px;">${t.note}</div>
+          ${earned ? `<div class="trophy-date">Earned: ${earned.date}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    document.getElementById('openTrophyBtn').onclick = () => {
+      renderTrophies();
+      document.getElementById('trophyModal').classList.add('open');
+    };
+    document.getElementById('closeTrophyBtn').onclick = () => {
+      document.getElementById('trophyModal').classList.remove('open');
+    };
+
+    document.getElementById('voiceToggleBtn').onclick = () => {
+      state.voiceOn = !state.voiceOn;
+      saveState(); syncHeaderUI();
+    };
+    document.getElementById('musicToggleBtn').onclick = () => {
+      state.musicOn = !state.musicOn;
+      saveState(); syncHeaderUI();
+    };
+    document.getElementById('readMoodPromptBtn').onclick = (e) => {
+      speakText('How are you feeling today? Ready to play, a little stuck, need a slow start, or want to try?', e.currentTarget);
+    };
+    document.getElementById('readStepBtn').onclick = (e) => {
+      speakText(document.getElementById('lessonPrompt').textContent, e.currentTarget);
+    };
+    document.getElementById('readFeedbackBtn').onclick = (e) => {
+      speakText(document.getElementById('feedbackText').textContent, e.currentTarget);
+    };
+    document.getElementById('backToHubBtn').onclick = () => { showScreen('screen-hub'); renderHub(); };
+    document.getElementById('homeBrand').onclick = () => {
+      if (state.setupDone) { showScreen('screen-hub'); renderHub(); }
+      else { showScreen('screen-setup'); renderSetup(); }
+    };
+
+    document.getElementById('startBtn').onclick = () => {
+      const typed = document.getElementById('petNameInput').value.trim();
+      state.petName = typed || ANIMALS[state.animal].defaultName;
+      state.setupDone = true;
+      saveState();
+      showScreen('screen-hub');
+      renderHub();
+    };
+
+    document.getElementById('resetProfileBtn').onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { ...DEFAULT_STATE };
+      syncHeaderUI();
+      showScreen('screen-setup');
+      renderSetup();
+    };
+
+    // Init
+    syncHeaderUI();
+    if (state.setupDone) {
+      showScreen('screen-hub');
+      renderHub();
+    } else {
+      showScreen('screen-setup');
+      renderSetup();
+    }
+  </script>
+</body>
+</html>
